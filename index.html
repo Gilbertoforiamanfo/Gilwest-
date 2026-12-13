@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>GilWest Enterprise: phones, accessories, shirts, trousers and jeans</title>
-<meta name="claude:search" content="Landing page for GilWest Enterprise, a small trading business selling mobile phones, phone accessories and men's shirts, trousers and jeans. Visitors browse the categories, read how ordering works and send a request about an item. Flat cool blue and slate colours with a price-tag highlight. Similar to a local phone and menswear shop site.">
+<meta name="claude:search" content="Landing page for GilWest Enterprise, a small trading business selling mobile phones, phone accessories and men's shirts, trousers and jeans. Visitors browse phones and accessories with prices, fill a cart, enter delivery details and send the order on WhatsApp. Flat cool blue and slate colours with a price-tag highlight. Similar to a local phone and menswear shop site.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3F6F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,6 +112,38 @@ form .btn{min-width:180px;justify-self:start}
 footer{padding:var(--s7) 0 var(--s8);color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);justify-content:space-between;align-items:center}
 
+[hidden]{display:none!important}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:var(--s2)}
+legend{font:700 1rem/1.2 var(--font-display);padding:0;margin-bottom:var(--s2)}
+.filters{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
+.filters button{min-height:44px;padding:0 var(--s4);border:2px solid var(--line);border-radius:var(--r1);background:transparent;color:var(--text);font:700 .9375rem/1 var(--font-display);cursor:pointer}
+.filters button:hover{border-color:var(--text)}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.products{display:grid;gap:var(--s4);margin-top:var(--s5);grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.prod{background:var(--surface);border-radius:var(--r2);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
+.ph{position:relative;aspect-ratio:4/3;display:grid;place-items:center;padding:var(--s2);overflow:hidden;border-radius:var(--r1);background:var(--bg);color:var(--muted);font-size:var(--t-sm);text-align:center}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod h3{font-size:1.125rem;line-height:1.2}
+.prod .note{color:var(--muted);font-size:var(--t-sm)}
+.price{font:700 var(--t-lg)/1 var(--font-display);font-variant-numeric:tabular-nums;margin-top:auto;padding:var(--s3) 0 var(--s2)}
+.btn.alt{background:var(--text);color:var(--bg)}
+.btn.alt:hover{background:var(--muted)}
+.cartgrid{display:grid;gap:var(--s6);margin-top:var(--s6)}
+@media(min-width:900px){.cartgrid{grid-template-columns:1.1fr 1fr;gap:var(--s8);align-items:start}}
+.lines{display:grid;gap:var(--s3)}
+.line{background:var(--surface);border-radius:var(--r2);padding:var(--s4);display:grid;gap:var(--s3)}
+.line .top{display:flex;justify-content:space-between;align-items:center;gap:var(--s4)}
+.lp{font:700 1.125rem/1 var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qty{display:inline-flex;align-items:center;gap:var(--s2)}
+.qty button{min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:var(--r1);background:transparent;color:var(--text);font:700 1.25rem/1 var(--font-display);cursor:pointer}
+.qty button:hover{border-color:var(--text)}
+.qty output{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.rm{background:none;border:0;color:var(--text);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 var(--s2);cursor:pointer;font:inherit}
+.total{display:flex;justify-content:space-between;font:700 var(--t-lg)/1 var(--font-display);padding:var(--s5) var(--s1) var(--s2);font-variant-numeric:tabular-nums}
+.empty{color:var(--muted)}
+.choices{display:grid;gap:var(--s2)}
+.choice{display:flex;align-items:center;gap:var(--s3);min-height:48px;padding:var(--s2) var(--s4);border:2px solid var(--line);border-radius:var(--r1);cursor:pointer;font:400 1rem/1.3 var(--font-body)}
+.choice input{width:20px;height:20px;min-height:0;padding:0;flex:none;accent-color:var(--accent)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.btn:active{transform:none}}
 </style>
 </head>
@@ -121,8 +153,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);justify-content
     <a class="brand" href="#top">GilWest Enterprise</a>
     <nav aria-label="Main">
       <a class="link" href="#catalogue">What we sell</a>
+      <a class="link" href="#shop">Shop</a>
       <a class="link" href="#order">How ordering works</a>
-      <a class="btn" href="#contact">Ask about an item</a>
+      <a class="btn" href="#cart">Cart (<span id="cc">0</span>)</a>
     </nav>
   </div>
 </header>
@@ -133,8 +166,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);justify-content
       <h1>Buy a phone, a case and a pair of jeans in <span class="tag">one visit</span></h1>
       <p>Mobile phones and accessories on one side, men’s shirts, trousers and jeans on the other. Tell us what you need and we confirm stock and price the same day.</p>
       <div class="actions">
-        <a class="btn" href="#contact">Ask about an item</a>
-        <a class="textlink" href="#catalogue">See what we sell</a>
+        <a class="btn" href="#shop">Shop now</a>
+        <a class="textlink" href="#contact">Ask about an item</a>
       </div>
     </div>
   </div>
@@ -167,9 +200,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);justify-content
           <p class="items">Chinos and formal trousers, waist 28 to 40.</p>
         </article>
         <article class="card jeans">
-          <h3>Jeans</h3>
-          <p class="items">Slim, straight and relaxed fits in blue, black and grey denim. Try your size at the counter before you pay.</p>
+          <h3>Jeans and footwear</h3>
+          <p class="items">Slim, straight and relaxed jeans in blue, black and grey, plus men’s slippers, shoes and sneakers. Try your size at the counter before you pay.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" aria-labelledby="h-shop">
+    <div class="wrap">
+      <h2 id="h-shop">Shop phones, accessories and clothing</h2>
+      <p class="lede">Prices are in Ghana cedis. Put your size or phone model in the notes when you check out.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
+      <div class="products" id="products"></div>
+    </div>
+  </section>
+
+  <section id="cart" aria-labelledby="h-cart">
+    <div class="wrap">
+      <h2 id="h-cart">Your cart and delivery details</h2>
+      <div class="cartgrid">
+        <div>
+          <div class="lines" id="lines" aria-live="polite"></div>
+          <div class="total" id="totalrow" hidden><span>Total</span><span id="total"></span></div>
+          <p class="lede" id="feenote" hidden>The delivery fee is confirmed on WhatsApp before you pay.</p>
+        </div>
+        <form id="co" novalidate>
+          <div class="field"><label for="cn">Your name</label><input id="cn" type="text" autocomplete="name"><div class="err" id="e-cn" role="alert"></div></div>
+          <div class="field"><label for="cp">Phone number</label><input id="cp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Digits only"><div class="err" id="e-cp" role="alert"></div></div>
+          <fieldset><legend>How do you want it?</legend><div class="choices"><label class="choice"><input type="radio" name="dm" value="Delivery" checked>Delivery to my address</label><label class="choice"><input type="radio" name="dm" value="Pick up">I will pick it up</label></div></fieldset>
+          <div class="field" id="addrf"><label for="addr">Delivery address</label><textarea id="addr" autocomplete="street-address" placeholder="Area, street and landmark"></textarea><div class="err" id="e-addr" role="alert"></div></div>
+          <fieldset><legend>How will you pay?</legend><div class="choices"><label class="choice"><input type="radio" name="pay" value="Pay when I receive it" checked>Pay when I receive it</label><label class="choice"><input type="radio" name="pay" value="Mobile money">Mobile money, details sent on WhatsApp</label></div></fieldset>
+          <div class="field"><label for="cnote">Notes</label><textarea id="cnote" placeholder="Phone model for cases, colour or size"></textarea></div>
+          <div class="err" id="e-cart" role="alert"></div>
+          <button class="btn" type="submit">Send order on WhatsApp</button>
+          <div class="done" id="cdone" role="status" hidden>WhatsApp should now be open with your order ready. Press send there to finish.</div>
+        </form>
       </div>
     </div>
   </section>
@@ -183,7 +249,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);justify-content
       <ol>
         <li><div><h3>Tell us what you want</h3><p>Send the item, size or model, and your budget.</p></div></li>
         <li><div><h3>We confirm stock and price</h3><p>You get a reply the same day with what we have and what it costs.</p></div></li>
-        <li><div><h3>Pay and collect</h3><p>Come to the shop, check the item, then pay.</p></div></li>
+        <li><div><h3>Pay and collect</h3><p>Pay when your order reaches you or is collected, or by mobile money.</p></div></li>
       </ol>
     </div>
   </section>
@@ -267,7 +333,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);justify-content
     btn.disabled=false;btn.textContent='Send on WhatsApp';
     done.hidden=false;
   });
-  var links=document.querySelectorAll('nav a.link'),secs=['catalogue','order'];
+  var links=document.querySelectorAll('nav a.link'),secs=['catalogue','shop','order'];
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(en){en.forEach(function(x){
       if(x.isIntersecting){links.forEach(function(l){l.removeAttribute('aria-current')});
@@ -275,6 +341,66 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);justify-content
     })},{rootMargin:'-40% 0px -55% 0px'});
     secs.forEach(function(id){io.observe(document.getElementById(id))});
   }
+})();
+</script>
+<script>
+(function(){
+// EDIT YOUR PRODUCTS HERE. price is in cedis. To show a photo, upload it to this repository and add img:'file-name.jpg' to the product, using the exact file name.
+var PRODUCTS=[
+{id:'p1',cat:'Phones',name:'Smartphone A, 64GB',note:'New',price:1200},
+{id:'p2',cat:'Phones',name:'Smartphone B, 128GB',note:'New',price:1800},
+{id:'p3',cat:'Phones',name:'Used smartphone, tested',note:'Used, working',price:700},
+{id:'p4',cat:'Phones',name:'Basic dual SIM phone',note:'New, long battery life',price:180},
+{id:'e1',cat:'Earphones',name:'Wired earphones',note:'With microphone',price:25},
+{id:'e2',cat:'Earphones',name:'Wireless earbuds',note:'Bluetooth, with charging case',price:120},
+{id:'c1',cat:'Chargers and cables',name:'Fast charger, 20W',note:'Plug only',price:60},
+{id:'c2',cat:'Chargers and cables',name:'USB-C cable, 1m',note:'Charge and data',price:25},
+{id:'c3',cat:'Chargers and cables',name:'Lightning cable, 1m',note:'For iPhone',price:35},
+{id:'k1',cat:'Cases and protectors',name:'Phone case',note:'Put your phone model in the notes',price:30},
+{id:'k2',cat:'Cases and protectors',name:'Screen protector',note:'Tempered glass, put your model in the notes',price:20},
+{id:'b1',cat:'Power banks and extras',name:'Power bank, 10,000mAh',note:'Two USB ports',price:150},
+{id:'b2',cat:'Power banks and extras',name:'Memory card, 64GB',note:'microSD',price:70},
+{id:'b3',cat:'Power banks and extras',name:'Car phone holder',note:'Dashboard or vent',price:45},
+{id:'s1',cat:'Shirts',name:'Men\u2019s short-sleeve shirt',note:'S to XXL, put your size in the notes',price:80},
+{id:'s2',cat:'Shirts',name:'Men\u2019s long-sleeve shirt',note:'S to XXL, put your size in the notes',price:100},
+{id:'t1',cat:'Trousers and jeans',name:'Men\u2019s chinos',note:'Waist 28 to 40',price:130},
+{id:'t2',cat:'Trousers and jeans',name:'Men\u2019s jeans, slim fit',note:'Waist 28 to 40',price:140},
+{id:'t3',cat:'Trousers and jeans',name:'Men\u2019s formal trousers',note:'Waist 28 to 40',price:150},
+{id:'f1',cat:'Footwear',name:'Men\u2019s slippers',note:'Sizes 40 to 45',price:50},
+{id:'f2',cat:'Footwear',name:'Men\u2019s shoes',note:'Sizes 40 to 45',price:220},
+{id:'f3',cat:'Footwear',name:'Men\u2019s sneakers',note:'Sizes 40 to 45',price:250}
+];
+var NUMBER='233208794354';
+var $=function(i){return document.getElementById(i)};
+var byId={},cats=['All'],filt='All',cart={};
+PRODUCTS.forEach(function(p){byId[p.id]=p;if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+try{cart=JSON.parse(localStorage.getItem('gw-cart')||'{}')||{}}catch(e){cart={}}
+function save(){try{localStorage.setItem('gw-cart',JSON.stringify(cart))}catch(e){}}
+function money(n){return 'GH₵ '+n.toLocaleString('en-GH')}
+function info(){var ids=Object.keys(cart).filter(function(id){return byId[id]&&cart[id]>0}),total=0,count=0;ids.forEach(function(id){total+=byId[id].price*cart[id];count+=cart[id]});return{ids:ids,total:total,count:count}}
+function renderFilters(){$('filters').innerHTML=cats.map(function(c){return '<button type="button" data-cat="'+c+'" aria-pressed="'+(c===filt)+'">'+c+'</button>'}).join('')}
+function renderProducts(){$('products').innerHTML=PRODUCTS.filter(function(p){return filt==='All'||p.cat===filt}).map(function(p){return '<article class="prod"><div class="ph">'+p.cat+(p.img?'<img src="'+p.img+'" alt="'+p.name+'" width="400" height="300" loading="lazy" onerror="this.remove()">':'')+'</div><h3>'+p.name+'</h3><p class="note">'+p.note+'</p><div class="price">'+money(p.price)+'</div><button class="btn alt" type="button" data-add="'+p.id+'">Add to cart</button></article>'}).join('')}
+function renderCart(){var s=info(),h='';s.ids.forEach(function(id){var p=byId[id],q=cart[id];h+='<div class="line"><div class="top"><strong>'+p.name+'</strong><span class="lp">'+money(p.price*q)+'</span></div><div class="top"><div class="qty"><button type="button" data-dec="'+id+'" aria-label="Remove one '+p.name+'">−</button><output>'+q+'</output><button type="button" data-inc="'+id+'" aria-label="Add one '+p.name+'">+</button></div><button class="rm" type="button" data-rm="'+id+'">Remove</button></div></div>'});$('lines').innerHTML=h||'<p class="empty">Your cart is empty. <a href="#shop">Pick something from the shop.</a></p>';$('totalrow').hidden=$('feenote').hidden=!s.ids.length;$('total').textContent=money(s.total);$('cc').textContent=s.count}
+$('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filt=b.getAttribute('data-cat');var bs=$('filters').children;for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',bs[i]===b);renderProducts()});
+$('products').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(!b)return;var id=b.getAttribute('data-add');cart[id]=(cart[id]||0)+1;save();renderCart();b.textContent='Added';setTimeout(function(){b.textContent='Add to cart'},1200)});
+$('lines').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var inc=b.hasAttribute('data-inc'),dec=b.hasAttribute('data-dec'),id=b.getAttribute('data-inc')||b.getAttribute('data-dec')||b.getAttribute('data-rm');if(!id)return;if(inc)cart[id]++;else if(dec)cart[id]--;else cart[id]=0;if(cart[id]<=0)delete cart[id];save();renderCart();var k=inc?'data-inc':dec?'data-dec':null;if(k){var n=$('lines').querySelector('['+k+'="'+id+'"]');if(n)n.focus()}});
+var co=$('co');
+function isDel(){return co.elements['dm'].value==='Delivery'}
+co.addEventListener('change',function(e){if(e.target.name==='dm'){$('addrf').hidden=!isDel();if(!isDel()){$('e-addr').textContent='';$('addr').removeAttribute('aria-invalid')}}});
+var R={cn:function(v){return v.trim()?'':'Enter your name.'},cp:function(v){return /^[+\d][\d\s-]{6,}$/.test(v.trim())?'':'Enter a phone number with at least 7 digits.'},addr:function(v){return !isDel()||v.trim()?'':'Enter your delivery address.'}};
+function chk(id){var el=$(id),m=R[id](el.value);$('e-'+id).textContent=m;if(m)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');return !m}
+['cn','cp','addr'].forEach(function(id){$(id).addEventListener('blur',function(){chk(id)})});
+co.addEventListener('submit',function(e){e.preventDefault();var s=info(),ok=true,first=null;
+['cn','cp','addr'].forEach(function(id){if(!chk(id)){ok=false;if(!first)first=id}});
+$('e-cart').textContent=s.ids.length?'':'Add at least one item to your cart first.';
+if(!s.ids.length)ok=false;
+if(!ok){if(first)$(first).focus();return}
+var v=function(i){return $(i).value.trim()};
+var L=s.ids.map(function(id){var p=byId[id],q=cart[id];return '- '+q+' x '+p.name+' ('+money(p.price)+' each) = '+money(p.price*q)});
+var t='New order from the website\n\n'+L.join('\n')+'\n\nTotal: '+money(s.total)+' (delivery fee not included)\n\nName: '+v('cn')+'\nPhone: '+v('cp')+'\nGet it by: '+co.elements['dm'].value+(isDel()?'\nAddress: '+v('addr'):'')+'\nPayment: '+co.elements['pay'].value+(v('cnote')?'\nNotes: '+v('cnote'):'');
+window.open('https://wa.me/'+NUMBER+'?text='+encodeURIComponent(t),'_blank','noopener');
+$('cdone').hidden=false});
+renderFilters();renderProducts();renderCart();
 })();
 </script>
 </body>
