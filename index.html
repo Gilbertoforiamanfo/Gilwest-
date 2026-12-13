@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GilWest Enterprise: phones, accessories, shirts, trousers and jeans</title>
+<meta name="claude:search" content="Landing page for GilWest Enterprise, a small trading business selling mobile phones, phone accessories and men's shirts, trousers and jeans. Visitors browse the categories, read how ordering works and send a request about an item. Flat cool blue and slate colours with a price-tag highlight. Similar to a local phone and menswear shop site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F6F9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400&family=Red+Hat+Display:wght@700&display=swap">
+<style>
+:root{
+  --bg:#F3F6F9;--surface:#FFFFFF;--text:#0E1A26;--muted:#4A5866;
+  --accent:#0A5FB4;--accent-hover:#084C91;--accent-ink:#FFFFFF;
+  --tag:#CFE0F1;--tag-ink:#0E1A26;--danger:#A3201F;--line:#9FB0C0;
+  --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Red Hat Display","Public Sans",system-ui,sans-serif;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
+  --r1:8px;--r2:12px;--r3:20px;
+  --t-sm:.875rem;--t-base:1.0625rem;--t-lg:1.375rem;--t-xl:clamp(1.75rem,4.5vw,2.5rem);--t-display:clamp(2.5rem,8.5vw,5.5rem);
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C141C;--surface:#15202B;--text:#EAF0F6;--muted:#A9B6C3;
+  --accent:#6FB1F0;--accent-hover:#8EC3F4;--accent-ink:#0C141C;
+  --tag:#2A3D50;--tag-ink:#EAF0F6;--danger:#FF9C98;--line:#5C6E80;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C141C;--surface:#15202B;--text:#EAF0F6;--muted:#A9B6C3;
+  --accent:#6FB1F0;--accent-hover:#8EC3F4;--accent-ink:#0C141C;
+  --tag:#2A3D50;--tag-ink:#EAF0F6;--danger:#FF9C98;--line:#5C6E80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-base)/1.5 var(--font-body);-webkit-text-size-adjust:100%}
+::selection{background:var(--accent);color:var(--accent-ink)}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;margin:0;text-wrap:balance}
+p{margin:0;max-width:65ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s4)}
+@media(min-width:720px){.wrap{padding:0 var(--s6)}}
+
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:72px}
+.brand{font:700 var(--t-lg)/1 var(--font-display);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav{display:flex;align-items:center;gap:var(--s5)}
+nav a.link{display:none;text-decoration:none;min-height:44px;align-items:center}
+nav a.link:hover{text-decoration:underline;text-underline-offset:4px}
+nav a.link[aria-current="true"]{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:720px){nav a.link{display:inline-flex}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:0 var(--s5);border:0;border-radius:var(--r1);background:var(--accent);color:var(--accent-ink);font:700 1rem/1 var(--font-display);text-decoration:none;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
+.btn:hover{background:var(--accent-hover)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{cursor:progress;opacity:.8}
+.textlink{display:inline-flex;align-items:center;min-height:44px;font-weight:400;text-underline-offset:4px;cursor:pointer}
+.textlink:hover{text-decoration-thickness:2px}
+
+.hero{padding:var(--s8) 0 var(--s9)}
+.hero h1{font-size:var(--t-display);line-height:1;letter-spacing:-.025em;max-width:14ch}
+.hero p{margin-top:var(--s5);font-size:var(--t-lg);line-height:1.45;color:var(--muted)}
+.hero .actions{margin-top:var(--s6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5)}
+.tag{display:inline-block;position:relative;white-space:nowrap;background:var(--tag);color:var(--tag-ink);padding:.02em .3em .06em .78em;margin-left:.08em;clip-path:polygon(.42em 0,100% 0,100% 100%,.42em 100%,0 50%)}
+.tag::before{content:"";position:absolute;left:.3em;top:50%;width:.2em;height:.2em;margin-top:-.1em;border-radius:50%;background:var(--bg)}
+
+section{padding:var(--s8) 0}
+h2{font-size:var(--t-xl);line-height:1.1;letter-spacing:-.015em}
+.lede{margin-top:var(--s3);color:var(--muted)}
+
+.shelves{display:grid;gap:var(--s4);margin-top:var(--s6)}
+.card{background:var(--surface);border-radius:var(--r2);padding:var(--s5)}
+.card h3{font-size:var(--t-lg);line-height:1.15}
+.card p{margin-top:var(--s2);color:var(--muted)}
+.card .items{margin-top:var(--s4);color:var(--text)}
+.card.phones{background:var(--text);color:var(--bg);padding:var(--s6) var(--s5)}
+.card.phones h3{font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.02em}
+.card.phones p{color:var(--bg);opacity:1;font-size:var(--t-lg);line-height:1.4}
+.card.phones .items{color:var(--bg)}
+@media(min-width:900px){
+  .shelves{grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:auto auto auto}
+  .card.phones{grid-row:span 2;padding:var(--s7) var(--s6);display:flex;flex-direction:column;justify-content:space-between}
+  .card.accessories{grid-column:span 2}
+  .card.jeans{grid-column:1 / -1;display:grid;grid-template-columns:1.35fr 2fr;gap:var(--s6);align-items:end;padding:var(--s6)}
+  .card.jeans .items{margin-top:0}
+}
+
+.how{display:grid;gap:var(--s6)}
+@media(min-width:900px){.how{grid-template-columns:1fr 1.4fr;gap:var(--s8)}}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--s6);counter-reset:step}
+ol li{counter-increment:step;display:grid;grid-template-columns:var(--s8) 1fr;align-items:baseline}
+ol li::before{content:counter(step);font:700 var(--t-xl)/1 var(--font-display);font-variant-numeric:tabular-nums}
+ol h3{font-size:var(--t-lg);line-height:1.2}
+ol p{margin-top:var(--s1);color:var(--muted)}
+
+.contact{display:grid;gap:var(--s6)}
+@media(min-width:900px){.contact{grid-template-columns:1fr 1.2fr;gap:var(--s8)}}
+form{background:var(--surface);border-radius:var(--r2);padding:var(--s5);display:grid;gap:var(--s5)}
+@media(min-width:720px){form{padding:var(--s6)}}
+.field{display:grid;gap:var(--s2)}
+label{font:700 1rem/1.2 var(--font-display)}
+input,select,textarea{width:100%;min-height:48px;padding:var(--s3) var(--s4);border:2px solid var(--line);border-radius:var(--r1);background:var(--bg);color:var(--text);font:400 1rem/1.4 var(--font-body)}
+textarea{min-height:112px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--muted)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--danger)}
+.err{color:var(--danger);font-size:var(--t-sm);min-height:0}
+.err:empty{display:none}
+form .btn{min-width:180px;justify-self:start}
+.done{padding:var(--s4);border-radius:var(--r1);background:var(--tag);color:var(--tag-ink)}
+.done[hidden]{display:none}
+
+footer{padding:var(--s7) 0 var(--s8);color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);justify-content:space-between;align-items:center}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">GilWest Enterprise</a>
+    <nav aria-label="Main">
+      <a class="link" href="#catalogue">What we sell</a>
+      <a class="link" href="#order">How ordering works</a>
+      <a class="btn" href="#contact">Ask about an item</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Buy a phone, a case and a pair of jeans in <span class="tag">one visit</span></h1>
+      <p>Mobile phones and accessories on one side, men’s shirts, trousers and jeans on the other. Tell us what you need and we confirm stock and price the same day.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Ask about an item</a>
+        <a class="textlink" href="#catalogue">See what we sell</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="catalogue" aria-labelledby="h-cat">
+    <div class="wrap">
+      <h2 id="h-cat">Everything we stock</h2>
+      <p class="lede">Five shelves. Ask for brands, sizes and colours that are not listed.</p>
+      <div class="shelves">
+        <article class="card phones">
+          <div>
+            <h3>Mobile phones</h3>
+            <p>New and used smartphones from the brands people ask for most, plus simple phones with long battery life.</p>
+          </div>
+          <p class="items">Every phone is tested before it leaves the counter, and you can see it working.</p>
+        </article>
+        <article class="card accessories">
+          <h3>Phone accessories</h3>
+          <p>The small things that keep a phone useful.</p>
+          <p class="items">Chargers, cables, power banks, earphones, cases, screen protectors, memory cards and car holders.</p>
+        </article>
+        <article class="card">
+          <h3>Men’s shirts</h3>
+          <p>Short and long sleeve, for work and for weekends.</p>
+          <p class="items">Plain, striped and checked, in S to XXL.</p>
+        </article>
+        <article class="card">
+          <h3>Trousers</h3>
+          <p>Office and casual cuts that hold their crease.</p>
+          <p class="items">Chinos and formal trousers, waist 28 to 40.</p>
+        </article>
+        <article class="card jeans">
+          <h3>Jeans</h3>
+          <p class="items">Slim, straight and relaxed fits in blue, black and grey denim. Try your size at the counter before you pay.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" aria-labelledby="h-order">
+    <div class="wrap how">
+      <div>
+        <h2 id="h-order">How ordering works</h2>
+        <p class="lede">No account and no checkout page. You talk to a person.</p>
+      </div>
+      <ol>
+        <li><div><h3>Tell us what you want</h3><p>Send the item, size or model, and your budget.</p></div></li>
+        <li><div><h3>We confirm stock and price</h3><p>You get a reply the same day with what we have and what it costs.</p></div></li>
+        <li><div><h3>Pay and collect</h3><p>Come to the shop, check the item, then pay.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact">
+    <div class="wrap contact">
+      <div>
+        <h2 id="h-contact">Tell us what you are looking for</h2>
+        <p class="lede">Fill this in and WhatsApp opens with your request ready to send.</p>
+        <a class="textlink" href="https://wa.me/233208794354" style="margin-top:var(--s3)">Or message 0208794354 on WhatsApp</a>
+      </div>
+      <form id="f" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <div class="err" id="e-name" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Digits only" required>
+          <div class="err" id="e-phone" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="kind">What are you after?</label>
+          <select id="kind" name="kind" required>
+            <option value="">Choose one</option>
+            <option>Mobile phone</option>
+            <option>Phone accessory</option>
+            <option>Shirt</option>
+            <option>Trousers</option>
+            <option>Jeans</option>
+            <option>Something else</option>
+          </select>
+          <div class="err" id="e-kind" role="alert"></div>
+        </div>
+        <div class="field">
+          <label for="msg">Details</label>
+          <textarea id="msg" name="msg" placeholder="Brand, size, colour or budget"></textarea>
+        </div>
+        <button class="btn" type="submit" id="send">Send on WhatsApp</button>
+        <div class="done" id="done" role="status" hidden>WhatsApp should now be open with your request ready. Press send there to finish.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>GilWest Enterprise</span>
+    <a class="textlink" href="https://wa.me/233208794354">WhatsApp 0208794354</a>
+    <a class="textlink" href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var f=document.getElementById('f'),btn=document.getElementById('send'),done=document.getElementById('done');
+  var rules={
+    name:function(v){return v.trim()?'':'Enter your name.'},
+    phone:function(v){return /^[+\d][\d\s-]{6,}$/.test(v.trim())?'':'Enter a phone number with at least 7 digits.'},
+    kind:function(v){return v?'':'Choose what you are after.'}
+  };
+  function check(id){
+    var el=document.getElementById(id),msg=rules[id](el.value);
+    document.getElementById('e-'+id).textContent=msg;
+    if(msg){el.setAttribute('aria-invalid','true')}else{el.removeAttribute('aria-invalid')}
+    return !msg;
+  }
+  Object.keys(rules).forEach(function(id){
+    document.getElementById(id).addEventListener('blur',function(){check(id)});
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true,first=null;
+    Object.keys(rules).forEach(function(id){if(!check(id)){ok=false;if(!first)first=id}});
+    if(!ok){document.getElementById(first).focus();return}
+    btn.disabled=true;btn.textContent='Sending…';
+    var g=function(i){return document.getElementById(i).value.trim()};
+    var t='Hello GilWest Enterprise. I am '+g('name')+' ('+g('phone')+'). I am looking for: '+g('kind')+'.'+(g('msg')?' Details: '+g('msg'):'');
+    window.open('https://wa.me/233208794354?text='+encodeURIComponent(t),'_blank','noopener');
+    btn.disabled=false;btn.textContent='Send on WhatsApp';
+    done.hidden=false;
+  });
+  var links=document.querySelectorAll('nav a.link'),secs=['catalogue','order'];
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){
+      if(x.isIntersecting){links.forEach(function(l){l.removeAttribute('aria-current')});
+        var l=document.querySelector('nav a[href="#'+x.target.id+'"]');if(l)l.setAttribute('aria-current','true')}
+    })},{rootMargin:'-40% 0px -55% 0px'});
+    secs.forEach(function(id){io.observe(document.getElementById(id))});
+  }
+})();
+</script>
+</body>
+</html>
